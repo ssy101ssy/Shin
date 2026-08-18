@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나라장터 입찰 모니터</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta http-equiv="refresh" content="120">
+</head>
+<body>
+  <header>
+    <h1>나라장터 입찰 모니터</h1>
+    <p class="sub">총 {{ total }}건 수집됨 · 2분마다 자동 새로고침</p>
+  </header>
+
+  <nav class="filters">
+    <a href="/" class="{{ 'active' if not active_keyword else '' }}">전체</a>
+    {% for kw in keywords %}
+      <a href="/?keyword={{ kw }}" class="{{ 'active' if active_keyword == kw else '' }}">{{ kw }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if not bids %}
+    <p class="empty">아직 수집된 공고가 없습니다. 잠시 후 다시 확인해주세요.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>키워드</th>
+        <th>구분</th>
+        <th>공고명</th>
+        <th>공고기관</th>
+        <th>공고일시</th>
+        <th>마감일시</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bids %}
+      <tr>
+        <td><span class="tag">{{ b.keyword }}</span></td>
+        <td>{{ {'cnstwk': '공사', 'servc': '용역', 'thng': '물품'}.get(b.category, b.category) }}</td>
+        <td class="title">{{ b.bid_ntce_nm }}</td>
+        <td>{{ b.ntce_instt_nm or '-' }}</td>
+        <td>{{ b.bid_ntce_dt or '-' }}</td>
+        <td>{{ b.bid_clse_dt or '-' }}</td>
+        <td>
+          {% if b.detail_url %}
+            <a href="{{ b.detail_url }}" target="_blank" rel="noopener">보기</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</body>
+</html>

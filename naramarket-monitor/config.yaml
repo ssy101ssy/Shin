@@ -1,0 +1,21 @@
+# 추적할 검색 키워드. 입찰공고명(bidNtceNm)에 이 문자열이 포함된 공고를 찾습니다.
+# 자유롭게 추가/삭제하세요.
+keywords:
+  - "건설"
+  - "앱 개발"
+
+# 조회할 업무 구분(카테고리). 필요에 따라 켜고 끌 수 있습니다.
+# cnstwk = 공사(건설), servc = 용역(앱/SW 개발 등), thng = 물품
+categories:
+  cnstwk: true
+  servc: true
+  thng: false
+
+# 몇 분마다 새 공고를 확인할지
+poll_interval_minutes: 30
+
+# 조회 시작 시, 과거 며칠치까지 소급해서 가져올지 (최초 실행 시 초기 데이터 적재용)
+initial_lookback_days: 3
+
+# 한 번 조회 시 페이지당 결과 수
+num_of_rows: 100
